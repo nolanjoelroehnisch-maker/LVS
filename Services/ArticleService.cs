@@ -35,26 +35,9 @@ namespace LVS.Services
             return await _context.Articles.Where(a => a.ArticleNumber.Contains(searchTerm) || a.ArticleName.Contains(searchTerm)).ToListAsync();
 
         }
-        public async Task<Article> CreateAsync(Article article)
-        {
-            _context.Articles.Add(article);
-            await _context.SaveChangesAsync();
-            return article;
-        }
+        
 
-        public async Task<bool> DeleteAsync(int id)
-        {
-
-            Article? article = await GetByIdAsync(id);
-
-            if (article == null)
-            {
-                return false;
-            }
-            _context.Articles.Remove(article);
-            await _context.SaveChangesAsync();
-            return true;
-        }
+      
 
         public async Task<bool> UpdateAsync(Article article) /*Inventory levels should not simply be modified via UpdateAsync()
                                                                Instead dedicated methods such as ReceiveGoodsAsync() or IssueGoodsAsync( should be used for this purpose*/

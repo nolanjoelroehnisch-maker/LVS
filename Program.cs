@@ -17,6 +17,7 @@ namespace LVS
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
             builder.Services.AddScoped<ArticleService>();
+            builder.Services.AddScoped<ArticleMaintenance>();
 
             var app = builder.Build();
 

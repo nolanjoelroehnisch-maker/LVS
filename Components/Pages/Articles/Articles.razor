@@ -14,6 +14,7 @@
 @using LVS.Services
 @using LVS.Components.Pages.Articles.Components
 
+@inject ArticleMaintenance ArticleMaintenance
 @inject ArticleService ArticleService
 @inject IJSRuntime JS
 
@@ -21,8 +22,8 @@
 
     <header class="topbar">
         <div class="brand">
-            LVS
-            <span>LOGISTICS MANAGEMENT SYSTEM</span>
+            Lager Verwaltungs System
+            <span>Warehouse Management System</span>
         </div>
 
         <nav>
@@ -120,6 +121,7 @@
     private List<Article> articles = new();
     private Article? selectedArticle;
     private bool showArticleForm = false;
+    
 
     private string searchNumber = "";
     private string searchName = "";
@@ -175,7 +177,7 @@
         if (!confirmed)
             return;
 
-        await ArticleService.DeleteAsync(article.Id);
+        await ArticleMaintenance.DeleteAsync(article.Id);
 
         articles.Remove(article);
 
@@ -185,7 +187,7 @@
 
     private async Task CreateArticle(Article article)
     {
-        Article createdArticle = await ArticleService.CreateAsync(article);
+        Article createdArticle = await ArticleMaintenance.CreateAsync(article);
 
         articles.Add(createdArticle);
         selectedArticle = createdArticle;
