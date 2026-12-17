@@ -1,8 +1,7 @@
 ﻿using LVS.Data;
 using LVS.Models;
 using Microsoft.EntityFrameworkCore;
-using CsvHelper;
-using System.IO;
+
 
 namespace LVS.Services
 {
@@ -13,12 +12,12 @@ namespace LVS.Services
 
         public ArticleMaintenance(WarehouseDbContext context)
         {
-            _context = context;
-        }
+            _context = context;                                 
+        }       
 
         public async Task<Article> CreateAsync(Article article)
         {
-            _context.Articles.Add(article);
+            _context.Articles.Add(article);                             
             await _context.SaveChangesAsync();
             return article;
         }
